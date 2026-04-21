@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import { SiteShell } from "@/components/layout/site-shell";
+import { AuthProvider } from "@/context/auth-context";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -39,9 +40,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable} h-full scroll-smooth antialiased`}>
+    <html lang="en" className={`${inter.variable} ${outfit.variable} h-full antialiased`}>
       <body className="min-h-full bg-[var(--color-canvas)] font-sans text-[var(--color-ink)] antialiased">
-        <SiteShell>{children}</SiteShell>
+        <AuthProvider>
+          <SiteShell>{children}</SiteShell>
+        </AuthProvider>
       </body>
     </html>
   );

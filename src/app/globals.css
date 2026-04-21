@@ -36,6 +36,52 @@
 
   --radius-xl: 1.25rem;
   --radius-2xl: 1.75rem;
+
+  /* Sticky chrome: logo row + mobile pill row (< md). Tuned for real mobile bar heights. */
+  --hero-chrome: 6.5rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --hero-chrome: 6.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --hero-chrome: 4.35rem;
+  }
+}
+
+/*
+ * Hero height:
+ * - < lg: compact band (capped svh) so mobile slider isn’t a full-screen tower; still clears sticky chrome.
+ * - lg+: full dynamic viewport minus header.
+ */
+.hero-viewport {
+  --hero-cap: 58svh;
+  --hero-h: max(
+    17.5rem,
+    min(calc(100svh - var(--hero-chrome)), var(--hero-cap))
+  );
+  min-height: var(--hero-h);
+  height: var(--hero-h);
+  max-height: var(--hero-h);
+}
+
+@media (min-width: 640px) {
+  .hero-viewport {
+    --hero-cap: 64svh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-viewport {
+    --hero-h: calc(100dvh - var(--hero-chrome));
+    min-height: var(--hero-h);
+    height: var(--hero-h);
+    max-height: var(--hero-h);
+  }
 }
 
 @theme inline {
@@ -48,6 +94,30 @@ body {
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Pointer on interactive controls (native buttons default to arrow in some browsers). */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled,
+input[type="reset"]:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Smooth scrolling for in-page navigation; disabled when user prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 .font-heading {
@@ -185,4 +255,46 @@ body {
   background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Auth — premium full-page treatment */
+.auth-viewport {
+  min-height: calc(100svh - var(--hero-chrome));
+}
+
+.auth-ambient-drift {
+  animation: auth-ambient-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes auth-ambient-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-ambient-drift {
+    animation: none;
+  }
+}
+
+.auth-card-sheen {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.02) 42%,
+    rgba(255, 107, 33, 0.06) 58%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+.auth-cta-glow {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 20px 50px -20px rgba(255, 107, 33, 0.45),
+    0 0 80px -30px rgba(201, 168, 106, 0.2);
 }

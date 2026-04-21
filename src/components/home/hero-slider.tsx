@@ -61,7 +61,7 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
 
   return (
     <section
-      className="relative box-border flex h-[100dvh] max-h-[100dvh] min-h-0 flex-col overflow-hidden bg-[#08080c]"
+      className="hero-viewport relative box-border flex min-h-0 flex-col overflow-hidden bg-[#08080c]"
       style={{ ["--hero-autoplay-ms" as string]: `${AUTOPLAY_MS}ms` }}
       aria-roledescription="carousel"
       aria-label="Featured stories"
@@ -120,7 +120,7 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
         />
       </div>
 
-      <div className="relative z-20 mx-auto flex h-full min-h-0 w-full max-w-6xl flex-1 flex-col justify-end px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(3.5rem,env(safe-area-inset-top))] sm:px-8 sm:pb-8 lg:max-w-7xl lg:px-14 lg:pb-12">
+      <div className="relative z-20 mx-auto flex h-full min-h-0 w-full max-w-6xl flex-1 flex-col justify-end overflow-x-hidden overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-8 sm:pt-8 lg:max-w-7xl lg:overflow-y-visible lg:px-14 lg:pb-12 lg:pt-10">
         <div className="flex min-h-0 flex-1 flex-col justify-end">
           <div
             key={active.id}
@@ -144,7 +144,7 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
               </p>
             </div>
 
-            <h1 className="font-heading text-[clamp(2rem,6vw+0.4rem,3.75rem)] font-semibold leading-[1.08] tracking-tight">
+            <h1 className="font-heading text-[clamp(1.55rem,5.5vw+0.35rem,2.35rem)] font-semibold leading-[1.08] tracking-tight lg:text-[clamp(2rem,6vw+0.4rem,3.75rem)]">
               <span className="text-white">{active.title}</span>
               {active.titleAccent ? (
                 <>
@@ -156,7 +156,7 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
               ) : null}
             </h1>
 
-            <p className="mt-4 max-w-lg border-l-2 border-[var(--color-hero-gold)]/70 pl-4 text-sm leading-relaxed text-zinc-300 sm:mt-5 sm:max-w-xl sm:pl-5 sm:text-base">
+            <p className="mt-3 max-w-lg border-l-2 border-[var(--color-hero-gold)]/70 pl-4 text-sm leading-relaxed text-zinc-300 line-clamp-3 sm:mt-5 sm:max-w-xl sm:pl-5 sm:text-base lg:line-clamp-none">
               {active.description}
             </p>
 
@@ -174,7 +174,7 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
             ) : null}
           </div>
 
-          <div className="mt-8 flex shrink-0 flex-col gap-4 sm:mt-10 lg:mt-12">
+          <div className="mt-5 flex shrink-0 flex-col gap-3 sm:mt-10 sm:gap-4 lg:mt-12">
             <div className="flex w-full max-w-md flex-col gap-2">
               <div className="h-px w-full overflow-hidden rounded-full bg-white/[0.12]">
                 <div

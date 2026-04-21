@@ -50,6 +50,8 @@ const directoryLinks = [
   { label: "Tours", href: "#destinations" },
   { label: "Offers", href: "#offers" },
   { label: "Contact", href: "#support" },
+  { label: "Sign in", href: "/sign-in" },
+  { label: "Sign up", href: "/sign-up" },
 ] as const;
 
 const legalLinks = [
