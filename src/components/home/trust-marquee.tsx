@@ -2,10 +2,10 @@ import { Fragment } from "react";
 
 const items = [
   "Airport transfers",
-  "Wedding convoys",
+  "Bike rentals",
+  "Volvo coach charters",
+  "Tempo travellers",
   "Executive roadshows",
-  "Film & production",
-  "Weekend escapes",
   "Intercity drives",
 ] as const;
 

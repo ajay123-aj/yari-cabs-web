@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/config/site";
+import { rentalsCatalog, site } from "@/config/site";
 
 function IconGlobe() {
   return (
@@ -46,10 +46,10 @@ function IconPhone() {
 }
 
 const directoryLinks = [
-  { label: "Fleet", href: "#fleet" },
-  { label: "Tours", href: "#destinations" },
-  { label: "Offers", href: "#offers" },
-  { label: "Contact", href: "#support" },
+  { label: rentalsCatalog.navLabel, href: rentalsCatalog.href },
+  { label: "Tours", href: "/#destinations" },
+  { label: "Offers", href: "/#offers" },
+  { label: "Contact", href: "/#support" },
   { label: "Sign in", href: "/sign-in" },
   { label: "Sign up", href: "/sign-up" },
 ] as const;

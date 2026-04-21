@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { navLinks, site } from "@/config/site";
-import { Button } from "@/components/ui/button";
 import { SiteHeaderActions } from "@/components/layout/site-header-actions";
+import { SiteHeaderMobileMenu } from "@/components/layout/site-header-mobile-menu";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-white/[0.06] md:border-b-0">
+    <header className="relative isolate border-b border-white/[0.06] md:border-b-0">
       <div className="mx-auto flex h-[3.75rem] max-w-7xl items-center justify-between gap-3 px-4 sm:h-[4.25rem] sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-2.5">
           <span
@@ -43,42 +43,9 @@ export function SiteHeader() {
             {site.phone}
           </a>
           <SiteHeaderActions />
-          <Button
-            variant="primary"
-            className="rounded-full border border-white/10 bg-gradient-to-b from-[var(--color-accent)] to-[#e85a18] px-5 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-lg shadow-black/30"
-          >
-            Book now
-          </Button>
+          <SiteHeaderMobileMenu />
         </div>
       </div>
     </header>
-  );
-}
-
-export function MobileNavBar({ className }: { className?: string }) {
-  return (
-    <div
-      className={cn(
-        "w-full overflow-x-auto px-4 py-2.5 md:hidden",
-        className,
-      )}
-    >
-      <div className="mx-auto flex w-fit justify-center gap-2">
-        {navLinks.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            className={cn(
-              "shrink-0 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wide transition",
-              link.activeMatch === "fleet"
-                ? "border border-[var(--color-hero-gold)]/40 bg-[var(--color-hero-gold)]/15 text-[var(--color-hero-gold)]"
-                : "border border-white/10 bg-white/[0.05] text-zinc-300 hover:border-white/20 hover:text-white",
-            )}
-          >
-            {link.label}
-          </a>
-        ))}
-      </div>
-    </div>
   );
 }

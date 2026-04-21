@@ -5,7 +5,7 @@ const av = "auto=format&fit=crop&w=320&h=320&q=88";
 const testimonials = [
   {
     quote:
-      "We needed three identical SUVs for a roadshow with zero drama. Yari staged the cars at the FBO, matched water temps in every cabin, and texted before we thought to ask.",
+      "We needed three identical SUVs for a roadshow with zero drama. Yari staged the vehicles at the FBO, matched water temps in every cabin, and texted before we thought to ask.",
     name: "Elena Whitmore",
     title: "Creative Director, Northwind Studio",
     avatar: `https://images.unsplash.com/photo-1580489944761-15a19d654956?${av}`,
@@ -13,7 +13,7 @@ const testimonials = [
   },
   {
     quote:
-      "Transparent toll policy, driver who actually knew alternate bridges, and receipts my finance team loved. Felt closer to a private car service than a rental counter.",
+      "Transparent toll policy, driver who actually knew alternate bridges, and receipts my finance team loved. Felt closer to a private mobility desk than a rental counter.",
     name: "Marcus Chen",
     title: "Partner, Valecrest Capital",
     avatar: `https://images.unsplash.com/photo-1560250097-0b93528c311a?${av}`,
@@ -21,7 +21,7 @@ const testimonials = [
   },
   {
     quote:
-      "The alpine itinerary was obsessive in the best way—chalet keys before we parked, sommelier notes in the glovebox, chase van for luggage so the Range Rover stayed pristine.",
+      "The alpine itinerary was obsessive in the best way—chalet keys before we parked, sommelier notes in the lead SUV, chase van for luggage so the convoy stayed pristine.",
     name: "Sofia Alvarez",
     title: "Travel Editor, Drift Magazine",
     avatar: `https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?${av}`,
@@ -55,7 +55,7 @@ export function Testimonials() {
             </h2>
           </div>
           <p className="max-w-sm text-sm font-medium text-zinc-400">
-            Average trip rating across chauffeur &amp; self-drive bookings last quarter.
+            Average trip rating across chauffeur, coach, bike, and self-drive bookings last quarter.
             <span className="mt-1 block font-heading text-3xl font-semibold text-[var(--color-hero-gold)]">4.97 / 5</span>
           </p>
         </div>

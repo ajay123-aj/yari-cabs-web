@@ -77,7 +77,7 @@ export function AuthPageShell({ title, subtitle, children, variant }: AuthPageSh
               </h2>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-zinc-400">{side.body}</p>
               <div className="mt-10 flex flex-wrap gap-2">
-                {["No surge", "Human support", "Licensed fleet"].map((chip) => (
+                {["No surge", "Human support", "Licensed rentals"].map((chip) => (
                   <span
                     key={chip}
                     className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-zinc-300"

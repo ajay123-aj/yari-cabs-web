@@ -20,7 +20,7 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Luxury cars, chauffeur & curated drives`,
+    default: `${site.name} — Cars, bikes, buses & chauffeur rentals`,
     template: `%s · ${site.name}`,
   },
   description: site.description,

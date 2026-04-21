@@ -17,14 +17,14 @@ export type HeroSlide = {
 export const heroSlides: readonly HeroSlide[] = [
   {
     id: "fleet",
-    eyebrow: "Premium fleet",
-    title: "Clean cars.",
-    titleAccent: "Calm rides.",
+    eyebrow: "Full fleet",
+    title: "Clean rides.",
+    titleAccent: "Every format.",
     description:
-      "Sedans and SUVs deep-cleaned between trips, with bottled water, phone chargers, and drivers who know when to chat—and when not to.",
-    label: "Fleet",
+      "Cars, bikes, tempo travellers, and Volvo-class coaches—sanitized cabins, stocked where it matters, and crews who read the room.",
+    label: "Rentals",
     image: `https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?${q}`,
-    imageAlt: "White premium sedan on an open highway at dusk",
+    imageAlt: "Premium white vehicle on an open highway at dusk",
     objectPosition: "center 42%",
   },
   {
@@ -33,10 +33,10 @@ export const heroSlides: readonly HeroSlide[] = [
     title: "One tap.",
     titleAccent: "Door to door.",
     description:
-      "Book by app or call, see your fare up front, and get driver details before they arrive—no surge surprises, no guesswork.",
+      "Book by app or call, see your fare up front, and get driver or rider details before pickup—no surge surprises.",
     label: "Book",
     image: `https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?${q}`,
-    imageAlt: "Hand holding phone with ride-hailing map next to a parked car",
+    imageAlt: "Hand holding phone with ride-hailing map next to a parked vehicle",
     objectPosition: "center 40%",
   },
   {
@@ -45,7 +45,7 @@ export const heroSlides: readonly HeroSlide[] = [
     title: "Highways & hills.",
     titleAccent: "Comfort first.",
     description:
-      "Intercity runs with rested drivers, scheduled breaks, and vehicles chosen for long-distance legroom—not just city hops.",
+      "Intercity runs with rested drivers, scheduled breaks, and the right vehicle for the group—from sedans to 45-seat coaches.",
     label: "Distance",
     image: `https://images.unsplash.com/photo-1506905925346-21bda4d32df4?${q}`,
     imageAlt: "Snow-capped peaks and a winding road through alpine scenery",
@@ -57,7 +57,7 @@ export const heroSlides: readonly HeroSlide[] = [
     title: "Flight delayed?",
     titleAccent: "We adapt.",
     description:
-      "Meet-and-greet at arrivals, luggage help, and live flight tracking so your car is ready when you are—even when the board is not.",
+      "Meet-and-greet at arrivals, luggage help, and live flight tracking so your car, van, or coach is ready when you are.",
     label: "Airport",
     image: `https://images.unsplash.com/photo-1436491865332-7a61a109cc05?${q}`,
     imageAlt: "Airplane wing above sunlit clouds at cruising altitude",

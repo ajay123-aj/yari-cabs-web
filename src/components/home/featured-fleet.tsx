@@ -1,28 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
-import { fleet } from "@/config/site";
+import { fleet, rentalsCatalog } from "@/config/site";
 import { Button } from "@/components/ui/button";
+import { formatInr } from "@/lib/format-inr";
 import { cn } from "@/lib/utils";
+
+const HOMEPAGE_SIDE_CARDS = 3;
 
 export function FeaturedFleet() {
   const primary = fleet.find((c) => c.featured) ?? fleet[0];
-  const rest = fleet.filter((c) => !c.featured);
+  const rest = fleet.filter((c) => !c.featured).slice(0, HOMEPAGE_SIDE_CARDS);
 
   return (
     <section id="fleet" className="relative px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent)]">Hand-picked fleet</p>
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent)]">Hand-picked rentals</p>
             <h2 className="font-heading mt-2 max-w-xl text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
-              Cars people ask for by name—not “or similar.”
+              Vehicles people ask for by name—not “or similar.”
             </h2>
           </div>
           <Link
-            href="#fleet"
+            href={rentalsCatalog.href}
             className="group inline-flex items-center gap-2 text-sm font-bold text-zinc-400 underline-offset-4 transition hover:text-[var(--color-hero-gold)]"
           >
-            Full garage
+            {rentalsCatalog.ctaViewAll}
             <span className="transition group-hover:translate-x-0.5" aria-hidden>
               →
             </span>
@@ -57,7 +60,7 @@ export function FeaturedFleet() {
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">From</p>
                 <p className="font-heading text-3xl font-semibold text-[var(--color-hero-gold)]">
-                  ${primary.price}
+                  {formatInr(primary.price)}
                   <span className="text-sm font-semibold text-zinc-500"> / day</span>
                 </p>
                 <p className="mt-2 text-sm text-zinc-400">{primary.features.join(" · ")}</p>
@@ -90,7 +93,7 @@ export function FeaturedFleet() {
                 <h3 className="font-heading text-lg font-semibold text-white">{car.name}</h3>
                 <p className="mt-1 line-clamp-2 text-sm text-zinc-400">{car.blurb}</p>
                 <p className="mt-3 font-heading text-xl font-semibold text-[var(--color-hero-gold)]">
-                  ${car.price}
+                  {formatInr(car.price)}
                   <span className="text-xs font-semibold text-zinc-500"> / day</span>
                 </p>
                 <p className="mt-2 text-xs text-zinc-500">{car.features.slice(0, 3).join(" · ")}</p>

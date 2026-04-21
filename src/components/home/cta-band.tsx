@@ -10,7 +10,7 @@ export function CtaBand() {
       <div className="glass-panel mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 rounded-2xl px-6 py-10 sm:px-10 lg:flex-row lg:items-center">
         <div>
           <h2 className="font-heading max-w-xl text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            Tell us the occasion—we&apos;ll match the car, the chauffeur, and the backup plan.
+            Tell us the occasion—we&apos;ll match the vehicle, the chauffeur, and the backup plan.
           </h2>
           <p className="mt-3 max-w-lg text-sm text-zinc-400">
             Corporate contracts, wedding weekends, or a single airport pickup—same team, same standards.

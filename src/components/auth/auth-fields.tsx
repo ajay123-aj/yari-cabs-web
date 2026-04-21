@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { primaryEmberFormClassName } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type FieldProps = {
@@ -44,9 +45,8 @@ export function AuthPrimaryButton({
     <button
       type={type}
       className={cn(
-        "relative w-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[var(--color-accent)] to-[#e85a18] py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-white transition",
-        "auth-cta-glow hover:brightness-110 active:brightness-95 disabled:pointer-events-none disabled:opacity-50",
-        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]",
+        primaryEmberFormClassName,
+        "disabled:pointer-events-none disabled:opacity-50",
         className,
       )}
       {...props}

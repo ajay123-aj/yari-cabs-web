@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { rentalsCatalog } from "@/config/site";
 
 export function OffersStrip() {
   return (
@@ -11,14 +12,14 @@ export function OffersStrip() {
         <div className="text-center sm:text-left">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent)]">Member perk</p>
           <p className="mt-1 max-w-xl text-sm font-medium text-zinc-200 sm:text-base">
-            First chauffeur hour free on any 3-day rental this month—plus priority vehicle upgrades when available.
+            First chauffeur hour free on any 3-day car or MPV rental this month—plus priority upgrades to larger vehicles when available.
           </p>
         </div>
         <Link
-          href="#fleet"
+          href={rentalsCatalog.href}
           className="shrink-0 rounded-full border border-white/20 bg-white/[0.08] px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-white backdrop-blur transition hover:border-[var(--color-accent)]/50 hover:bg-[var(--color-accent)]/20"
         >
-          See eligible cars
+          {rentalsCatalog.ctaOffers}
         </Link>
       </div>
     </section>

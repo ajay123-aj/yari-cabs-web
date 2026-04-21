@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import type { TouchEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { HeroSlide } from "@/config/hero-slides";
+import { rentalsCatalog } from "@/config/site";
+import { primaryCtaClassName } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const AUTOPLAY_MS = 6500;
@@ -172,6 +175,15 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
                 ))}
               </ul>
             ) : null}
+
+            <div className="mt-4 sm:mt-5">
+              <Link
+                href={rentalsCatalog.href}
+                className={cn(primaryCtaClassName, "inline-flex w-fit max-w-full cursor-pointer text-center")}
+              >
+                {rentalsCatalog.ctaPrimary}
+              </Link>
+            </div>
           </div>
 
           <div className="mt-5 flex shrink-0 flex-col gap-3 sm:mt-10 sm:gap-4 lg:mt-12">
@@ -194,14 +206,14 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-start gap-2">
               {slides.map((slide, i) => (
                 <button
                   key={slide.id}
                   type="button"
                   onClick={() => setIndex(i)}
                   className={cn(
-                    "rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-hero-gold)] sm:text-xs",
+                    "inline-flex w-fit shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-hero-gold)] sm:text-xs",
                     i === index
                       ? "bg-[var(--color-hero-gold)]/20 text-[var(--color-hero-gold)] ring-1 ring-[var(--color-hero-gold)]/40"
                       : "bg-white/[0.06] text-zinc-400 ring-1 ring-transparent hover:bg-white/[0.1] hover:text-zinc-200",
