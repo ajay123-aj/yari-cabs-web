@@ -20,6 +20,9 @@
 # production
 /build
 
+# Stitch CLI export (HTML + screenshots from signed URLs)
+/stitch-export/
+
 # misc
 .DS_Store
 *.pem
