@@ -57,7 +57,7 @@ const icons = [IconShield, IconUsers, IconMapPin, IconHeadset] as const;
 
 export function ValueProps() {
   return (
-    <section className="relative px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <section className="relative px-4 pt-16 pb-0 sm:px-6 sm:pt-20 sm:pb-0 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent)]">Why riders switch</p>
@@ -69,7 +69,7 @@ export function ValueProps() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
           {valueProps.map((item, i) => {
             const Icon = icons[i] ?? IconShield;
             return (
