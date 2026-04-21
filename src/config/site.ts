@@ -334,7 +334,39 @@ export const fleet: readonly FleetVehicle[] = [
     image: `https://images.unsplash.com/photo-1570125909232-eb263c188f7e?${fq}`,
     featured: false,
   },
+  {
+    id: "toyota-fortuner",
+    tag: "Premium SUV",
+    name: "Toyota Fortuner",
+    price: 8999,
+    category: "suv",
+    blurb: "Diesel 4x4 presence guests recognize for weddings, outstation, and VIP airport runs.",
+    features: ["Automatic", "Diesel", "7 Seats", "4WD"],
+    image: `https://images.unsplash.com/photo-1629897044467-7bdbab564ea5?${fq}`,
+    featured: false,
+  },
+  {
+    id: "tata-nexon",
+    tag: "Compact SUV",
+    name: "Tata Nexon",
+    price: 4299,
+    category: "suv",
+    blurb: "Five-star safety, a high seating position, and a footprint people ask for by name in the city.",
+    features: ["AMT", "Petrol", "5 Seats", "Sunroof"],
+    image: `https://images.unsplash.com/photo-1568605117036-5fe5e7bab566?${fq}`,
+    featured: false,
+  },
 ];
+
+/** Named models teased on the homepage fleet heading (all exist in `fleet`). */
+export const fleetHomeSpotlightNames = [
+  "Toyota Fortuner",
+  "Tata Nexon",
+  "Toyota Innova Crysta",
+  "Mercedes-Benz V-Class",
+  "Volvo B9R 45-Seater",
+  "Royal Enfield Meteor 650",
+] as const;
 
 export const valueProps = [
   {

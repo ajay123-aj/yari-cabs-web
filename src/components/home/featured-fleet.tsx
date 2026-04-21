@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { fleet, rentalsCatalog } from "@/config/site";
+import { fleet, fleetHomeSpotlightNames, rentalsCatalog } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { formatInr } from "@/lib/format-inr";
 import { cn } from "@/lib/utils";
@@ -17,9 +17,21 @@ export function FeaturedFleet() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent)]">Hand-picked rentals</p>
-            <h2 className="font-heading mt-2 max-w-xl text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+            <h2 className="font-heading mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
               Vehicles people ask for by name—not “or similar.”
             </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+              <span className="text-zinc-300">{fleetHomeSpotlightNames.join(" · ")}</span>
+              {fleet.length > fleetHomeSpotlightNames.length ? (
+                <>
+                  {" "}
+                  and {fleet.length - fleetHomeSpotlightNames.length} more named models across sedans, SUVs, MPVs,
+                  bikes, tempo travellers, and Volvo coaches—each listed by the exact vehicle you get.
+                </>
+              ) : (
+                <> Each listing names the exact vehicle you get.</>
+              )}
+            </p>
           </div>
           <Link
             href={rentalsCatalog.href}

@@ -21,6 +21,7 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const scrollContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,6 +46,39 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
     }, AUTOPLAY_MS);
     return () => window.clearInterval(t);
   }, [reducedMotion, paused, len]);
+
+  /* Hero overlay uses overflow-y-auto on small viewports; without this, wheel events
+   * stay on a non-scrolling (or edge-stuck) scrollport and the page does not scroll. */
+  useEffect(() => {
+    const el = scrollContentRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      const { scrollTop, scrollHeight, clientHeight } = el;
+      const canScrollY = scrollHeight > clientHeight + 1;
+      const deltaY = e.deltaY;
+
+      if (!canScrollY) {
+        window.scrollBy({ top: deltaY, left: e.deltaX, behavior: "auto" });
+        e.preventDefault();
+        return;
+      }
+
+      if (deltaY < 0 && scrollTop <= 0) {
+        window.scrollBy({ top: deltaY, left: e.deltaX, behavior: "auto" });
+        e.preventDefault();
+        return;
+      }
+
+      if (deltaY > 0 && scrollTop + clientHeight >= scrollHeight - 1) {
+        window.scrollBy({ top: deltaY, left: e.deltaX, behavior: "auto" });
+        e.preventDefault();
+      }
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
 
   const active = slides[index]!;
 
@@ -123,7 +157,10 @@ export function HeroSlider({ slides, trustChips = [] }: HeroSliderProps) {
         />
       </div>
 
-      <div className="relative z-20 mx-auto flex h-full min-h-0 w-full max-w-6xl flex-1 flex-col justify-end overflow-x-hidden overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-8 sm:pt-8 lg:max-w-7xl lg:overflow-y-visible lg:px-14 lg:pb-12 lg:pt-10">
+      <div
+        ref={scrollContentRef}
+        className="relative z-20 mx-auto flex h-full min-h-0 w-full max-w-6xl flex-1 flex-col justify-end overflow-x-hidden overflow-y-auto overscroll-y-auto px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-8 sm:pt-8 lg:max-w-7xl lg:overflow-y-visible lg:px-14 lg:pb-12 lg:pt-10"
+      >
         <div className="flex min-h-0 flex-1 flex-col justify-end">
           <div
             key={active.id}

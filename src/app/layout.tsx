@@ -40,8 +40,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[var(--color-canvas)] font-sans text-[var(--color-ink)] antialiased">
+    <html lang="en" className={`${inter.variable} ${outfit.variable} h-full antialiased`} suppressHydrationWarning>
+      <body
+        className="min-h-full bg-[var(--color-canvas)] font-sans text-[var(--color-ink)] antialiased"
+        suppressHydrationWarning
+      >
         <AuthProvider>
           <SiteShell>{children}</SiteShell>
         </AuthProvider>
